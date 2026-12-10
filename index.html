@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechanical Sports Gala 2026 — Official Registration Portal</title>
+  <style>
+    :root {
+      --bg: #05080f;
+      --surface: #0c121e;
+      --surface-2: #131c2e;
+      --surface-3: #1a263d;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-bright: rgba(16, 185, 129, 0.45);
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #8494ad;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-ink: #03150e;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --sky: #38bdf8;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.14), transparent 42%),
+        radial-gradient(circle at 90% 15%, rgba(245, 158, 11, 0.09), transparent 38%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 72px;
+    }
+
+    /* ---------- TOP BAR & HERO ---------- */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), #047857);
+      color: var(--primary-ink);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(145deg, rgba(19, 28, 46, 0.96), rgba(12, 18, 30, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--amber), var(--sky));
+    }
+
+    @media (max-width: 840px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dept-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero-banner p {
+      color: var(--text-soft);
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .meta-tile {
+      background: rgba(5, 8, 15, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meta-tile .k {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-tile .v {
+      font-size: 0.96rem;
+      font-weight: 750;
+      color: var(--text);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-tile.urgent {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .meta-tile.urgent .v {
+      color: var(--amber);
+    }
+
+    /* ---------- STEPPER ---------- */
+    .stepper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .stepper-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .track {
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .track-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--amber));
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 780px) {
+      .step-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 650;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .step-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 800;
+    }
+
+    .step-tab.completed {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--primary);
+    }
+
+    /* ---------- LAYOUT GRID ---------- */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-panel h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .step-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 4px 0 20px;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 750;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ---------- GAME CARDS ---------- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .sport-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .sport-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .sport-card.selected {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(19, 28, 46, 0.95));
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .sport-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .sport-title {
+      font-weight: 750;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .sport-price {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--primary);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .sport-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .check-badge {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .solo-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- FORMS & ROSTERS ---------- */
+    .form-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .roster-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .roster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.8fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .player-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ---------- UPLOAD & BANK BOX ---------- */
+    .bank-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .bank-row:last-child {
+      border-bottom: none;
+    }
+
+    .upload-zone {
+      border: 1.5px dashed var(--border-bright);
+      background: rgba(16, 185, 129, 0.05);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .upload-zone:hover {
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .proof-preview {
+      max-height: 170px;
+      border-radius: 10px;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    /* ---------- STICKY SUMMARY ---------- */
+    .checkout-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .checkout-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fee-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .fee-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 14px;
+      padding-top: 10px;
+    }
+
+    .fee-total .lbl {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .fee-total .amt {
+      font-size: 1.55rem;
+      font-weight: 850;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .promo-callout {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.83rem;
+      color: #fde68a;
+    }
+
+    /* ---------- BUTTONS & ALERTS ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-3);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 750;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #1c1002;
+      font-weight: 750;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .err-banner {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* ---------- SLIP & STAFF PORTAL ---------- */
+    .pass-ticket {
+      background: linear-gradient(145deg, #111a2c, #0b111d);
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+    }
+
+    .pass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 14px;
+    }
+
+    .pass-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+
+    .footer-bar {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .contact-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.83rem;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .staff-drawer {
+      display: none;
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .staff-drawer.open {
+      display: block;
+    }
+
+    .staff-entry {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media print {
+      .top-nav, .stepper, .checkout-card, .nav-footer, .footer-bar, .staff-drawer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .main-grid {
+        display: block;
+      }
+      .step-panel, .pass-ticket {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #333 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- TOP BAR -->
+    <nav class="top-nav no-print">
+      <div class="brand-mark">
+        <span class="brand-badge">ME</span>
+        <span>Department of Mechanical Engineering</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="goToStep(2)">Start Registration</button>
+        <button type="button" class="btn btn-sm" onclick="openStaffPortal()">Organizer / Staff Portal</button>
+      </div>
+    </nav>
+
+    <!-- HERO HEADER -->
+    <header class="hero-banner">
+      <div>
+        <span class="dept-pill">Official Registration Portal</span>
+        <h1>Mechanical Sports Gala 2026</h1>
+        <p>Register solo or build your squad online, upload your fee transfer proof, and download your verified tournament pass.</p>
+      </div>
+      <div class="hero-meta-grid">
+        <div class="meta-tile">
+          <div class="k">Tournament Dates</div>
+          <div class="v">14 Dec – 18 Dec 2026</div>
+        </div>
+        <div class="meta-tile urgent">
+          <div class="k">Deadline Countdown</div>
+          <div class="v" id="countdown-clock">10 Dec 2026</div>
+        </div>
+        <div class="meta-tile">
+          <div class="k">Eligibility</div>
+          <div class="v">Enrolled Students Only</div>
+        </div>
+        <div class="meta-tile">
+          <div class="k">Official Bank</div>
+          <div class="v">United Bank Limited (UBL)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 6-STEP PROGRESS BAR -->
+    <div class="stepper no-print">
+      <div class="stepper-info">
+        <span id="step-label">Step 1 of 6: Overview</span>
+        <span id="step-percent">17%</span>
+      </div>
+      <div class="track">
+        <div id="track-fill" class="track-fill" style="width:17%;"></div>
+      </div>
+      <div class="step-tabs">
+        <button type="button" class="step-tab active" data-step="1" onclick="goToStep(1)">1. Overview</button>
+        <button type="button" class="step-tab" data-step="2" onclick="goToStep(2)">2. Student</button>
+        <button type="button" class="step-tab" data-step="3" onclick="goToStep(3)">3. Sports</button>
+        <button type="button" class="step-tab" data-step="4" onclick="goToStep(4)">4. Rosters</button>
+        <button type="button" class="step-tab" data-step="5" onclick="goToStep(5)">5. Payment</button>
+        <button type="button" class="step-tab" data-step="6" onclick="goToStep(6)">6. Slip</button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT + STICKY SUMMARY -->
+    <div class="main-grid">
+      <div>
+        <div id="err-banner" class="err-banner"></div>
+
+        <!-- STEP 1: OVERVIEW -->
+        <section id="step-1" class="step-panel active">
+          <h2>Games &amp; Registration Fees</h2>
+          <p class="step-desc">Select one or multiple sports, fill player details, and complete your registration online.</p>
+
+          <div class="solo-banner">
+            <div>
+              <strong style="color:var(--amber);">Solo All-Access Pass — 1,200 PKR</strong>
+              <div style="font-size:0.84rem; color:var(--text-soft); margin-top:2px;">
+                Covers all 6 individual games: Badminton (Single), Table Tennis (Single), Basketball (Single), Chess, Rubik's Cube &amp; Arm Wrestling.
+              </div>
+            </div>
+            <button type="button" class="btn btn-amber btn-sm" onclick="activateSoloPassAndGo()">Select Solo Pass</button>
+          </div>
+
+          <div class="section-label"><span>Team &amp; Pair Competitions</span><span>Squad / Pair Fee</span></div>
+          <div class="cards-grid" id="overview-team-grid"></div>
+
+          <div class="section-label"><span>Individual Competitions</span><span>Per Event or 1,200 PKR Pass</span></div>
+          <div class="cards-grid" id="overview-solo-grid"></div>
+
+          <div class="nav-footer">
+            <span style="font-size:0.83rem; color:var(--muted);">Required: Roll No, Session, Section &amp; Email</span>
+            <button type="button" class="btn btn-primary" onclick="goToStep(2)">Start Registration &rarr;</button>
+          </div>
+        </section>
+
+        <!-- STEP 2: STUDENT -->
+        <section id="step-2" class="step-panel">
+          <h2>Student / Captain Details</h2>
+          <p class="step-desc">Enter the lead student's academic information for verification.</p>
+
+          <div class="form-2col">
+            <div class="field">
+              <label for="in-name">Full Name *</label>
+              <input type="text" id="in-name" placeholder="e.g., Muhammad Zain" oninput="readInputs()" />
+            </div>
+            <div class="field">
+              <label for="in-roll">Roll Number *</label>
+              <input type="text" id="in-roll" placeholder="e.g., 2023-ME-045" oninput="readInputs()" />
+            </div>
+            <div class="field">
+              <label for="in-session">Session *</label>
+              <input type="text" id="in-session" placeholder="e.g., 2023-2027" oninput="readInputs()" />
+            </div>
+            <div class="field">
+              <label for="in-section">Section *</label>
+              <input type="text" id="in-section" placeholder="e.g., A" oninput="readInputs()" />
+            </div>
+            <div class="field">
+              <label for="in-email">Email Address *</label>
+              <input type="email" id="in-email" placeholder="student@university.edu.pk" oninput="readInputs()" />
+            </div>
+            <div class="field">
+              <label for="in-phone">WhatsApp Number *</label>
+              <input type="tel" id="in-phone" placeholder="03XX-XXXXXXX" oninput="readInputs()" />
+            </div>
+          </div>
+
+          <div class="nav-footer">
+            <button type="button" class="btn" onclick="goToStep(1)">&larr; Overview</button>
+            <button type="button" class="btn btn-primary" onclick="goToStep(3)">Next: Choose Sports &rarr;</button>
+          </div>
+        </section>
+
+        <!-- STEP 3: SPORTS -->
+        <section id="step-3" class="step-panel">
+          <h2>Select Competitions</h2>
+          <p class="step-desc">Click cards below to add or remove competitions from your registration.</p>
+
+          <div class="solo-banner">
+            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700;">
+              <input type="checkbox" id="chk-solo-pass" style="width:auto;" onchange="setSoloPass(this.checked)" />
+              <span>Enable Solo All-Access Pass (1,200 PKR for all 6 individual games)</span>
+            </label>
+          </div>
+
+          <div class="section-label"><span>Team &amp; Pair Competitions</span></div>
+          <div class="cards-grid" id="select-team-grid"></div>
+
+          <div class="section-label"><span>Individual Competitions</span></div>
+          <div class="cards-grid" id="select-solo-grid"></div>
+
+          <div class="nav-footer">
+            <button type="button" class="btn" onclick="goToStep(2)">&larr; Student</button>
+            <button type="button" class="btn btn-primary" onclick="goToStep(4)">Next: Squad Rosters &rarr;</button>
+          </div>
+        </section>
+
+        <!-- STEP 4: ROSTERS -->
+        <section id="step-4" class="step-panel">
+          <h2>Player &amp; Squad Rosters</h2>
+          <p class="step-desc">Complete player names and roll numbers for each selected game.</p>
+          <div id="roster-list"></div>
+
+          <div class="nav-footer">
+            <button type="button" class="btn" onclick="goToStep(3)">&larr; Sports</button>
+            <button type="button" class="btn btn-primary" onclick="goToStep(5)">Next: Fee Payment &rarr;</button>
+          </div>
+        </section>
+
+        <!-- STEP 5: PAYMENT -->
+        <section id="step-5" class="step-panel">
+          <h2>Payment &amp; Receipt Proof</h2>
+          <p class="step-desc">Transfer your registration fee via UBL or mobile banking and attach your payment reference.</p>
+
+          <div class="bank-box">
+            <div class="bank-row"><span>Bank Name</span><strong>United Bank Limited (UBL)</strong></div>
+            <div class="bank-row"><span>Account Title</span><strong>Mechanical Sports Gala 2026</strong></div>
+            <div class="bank-row"><span>Account / IBAN</span><strong>PK42 UNIL 0109 0002 8471 9201</strong></div>
+            <div class="bank-row"><span>Total Payable</span><strong id="pay-due-text" style="color:var(--primary); font-size:1.05rem;">0 PKR</strong></div>
+          </div>
+
+          <div class="form-2col">
+            <div class="field">
+              <label for="in-pay-method">Transfer Channel</label>
+              <select id="in-pay-method" onchange="readInputs()">
+                <option value="UBL Bank Transfer">UBL Bank Transfer</option>
+                <option value="Raast / IBFT">Raast / IBFT</option>
+                <option value="JazzCash / EasyPaisa">JazzCash / EasyPaisa</option>
+                <option value="On-Campus Desk">On-Campus Cash Desk</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="in-trx-id">Transaction ID / Receipt Ref *</label>
+              <input type="text" id="in-trx-id" placeholder="e.g., TRX-849201" oninput="readInputs()" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Payment Screenshot / Receipt Image (Optional)</label>
+            <div class="upload-zone" onclick="document.getElementById('in-proof-file').click()">
+              <div style="font-weight:700; color:var(--primary);">Click to upload payment screenshot (PNG / JPG)</div>
+              <div id="proof-file-name" style="font-size:0.82rem; color:var(--muted); margin-top:4px;">No file attached yet</div>
+              <img id="proof-preview-img" class="proof-preview" alt="Receipt preview" />
+            </div>
+            <input type="file" id="in-proof-file" accept="image/*" style="display:none;" onchange="handleProofUpload(event)" />
+          </div>
+
+          <div class="nav-footer">
+            <button type="button" class="btn" onclick="goToStep(4)">&larr; Rosters</button>
+            <button type="button" class="btn btn-primary" onclick="finalizeSlip()">Confirm &amp; Generate Slip &rarr;</button>
+          </div>
+        </section>
+
+        <!-- STEP 6: SLIP -->
+        <section id="step-6" class="step-panel">
+          <h2>Official Registration Slip</h2>
+          <p class="step-desc">Save or print this slip for tournament verification (14 Dec – 18 Dec 2026).</p>
+          <div id="slip-render-area" class="pass-ticket"></div>
+
+          <div class="nav-footer no-print">
+            <button type="button" class="btn" onclick="goToStep(5)">&larr; Edit Payment</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+              <button type="button" class="btn" onclick="resetForNextStudent()">Register Another Entry</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- STICKY CHECKOUT SUMMARY -->
+      <aside class="checkout-card no-print">
+        <h3>
+          <span>Fee Breakdown</span>
+          <span id="item-count-badge" style="font-size:0.78rem; color:var(--muted);">0 selected</span>
+        </h3>
+        <div id="checkout-lines"></div>
+        <div class="fee-total">
+          <span class="lbl">Total Payable</span>
+          <span class="amt" id="checkout-total">0 PKR</span>
+        </div>
+        <div id="solo-optimizer" class="promo-callout" style="display:none;"></div>
+      </aside>
+    </div>
+
+    <!-- FOOTER & CONTACTS -->
+    <footer class="footer-bar">
+      <div>
+        <div style="font-weight:700; color:var(--text);">For Any Query or Support, Contact:</div>
+        <div class="contact-chips">
+          <a class="contact-chip" href="tel:03281841771">Sharjeel Bilal · 03281841771</a>
+          <a class="contact-chip" href="tel:03281159050">Abdul Ahad · 03281159050</a>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div>&copy; 2026 Mechanical Sports Gala 2026</div>
+        <div style="font-size:0.8rem; color:var(--muted);">United Bank Limited (UBL) · Dept. of Mechanical Engineering</div>
+      </div>
+    </footer>
+
+    <!-- ORGANIZER / STAFF PORTAL -->
+    <section id="staff-portal" class="staff-drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h3>Organizer / Staff Portal</h3>
+          <p style="font-size:0.84rem; color:var(--muted);">Stored registrations &amp; payment proofs on this device</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportAllCsv()">Export CSV</button>
+          <button type="button" class="btn btn-sm" onclick="closeStaffPortal()">Close Portal</button>
+        </div>
+      </div>
+      <div id="staff-list-box"></div>
+    </section>
+  </div>
+
+  <script>
+    const RECORDS_KEY = "msg_2026_registrations_v2";
+    const STAFF_PIN = "2026";
+    const SOLO_PASS_PRICE = 1200;
+
+    const EVENTS = [
+      { id: "cricket", name: "Cricket", type: "team", fee: 2200, min: 11, max: 15, desc: "11–15 squad" },
+      { id: "football", name: "Football", type: "team", fee: 1400, min: 7, max: 10, desc: "7–10 squad" },
+      { id: "tug_of_war", name: "Tug of War", type: "team", fee: 500, min: 5, max: 7, desc: "5–7 squad" },
+      { id: "badminton_double", name: "Badminton (Double)", type: "team", fee: 500, min: 2, max: 2, desc: "2 players" },
+      { id: "ludo", name: "Ludo", type: "team", fee: 400, min: 2, max: 2, desc: "2 players" },
+
+      { id: "badminton_single", name: "Badminton (Single)", type: "solo", fee: 300, min: 1, max: 1, desc: "Individual" },
+      { id: "table_tennis", name: "Table Tennis (Single)", type: "solo", fee: 300, min: 1, max: 1, desc: "Individual" },
+      { id: "basketball_single", name: "Basketball (Single)", type: "solo", fee: 300, min: 1, max: 1, desc: "Individual" },
+      { id: "chess", name: "Chess", type: "solo", fee: 200, min: 1, max: 1, desc: "Individual" },
+      { id: "rubiks_cube", name: "Rubik's Cube", type: "solo", fee: 200, min: 1, max: 1, desc: "Individual" },
+      { id: "arm_wrestling", name: "Arm Wrestling", type: "solo", fee: 200, min: 1, max: 1, desc: "Individual" }
+    ];
+
+    let step = 1;
+    let state = {
+      student: { name: "", roll: "", session: "", section: "", email: "", phone: "" },
+      selected: [],
+      soloPass: false,
+      rosters: {},
+      payment: { method: "UBL Bank Transfer", trxId: "", proofDataUrl: "", proofName: "" },
+      slip: null
+    };
+
+    /* ---------- COUNTDOWN TIMER TO DEC 10, 2026 23:59:59 ---------- */
+    function updateCountdown() {
+      const deadline = new Date("2026-12-10T23:59:59").getTime();
+      const now = Date.now();
+      const diff = deadline - now;
+      const el = document.getElementById("countdown-clock");
+      if (!el) return;
+      if (diff <= 0) {
+        el.textContent = "10 Dec 2026 (Final Day)";
+        return;
+      }
+      const hrs = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+      el.textContent = `${String(hrs).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s left`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* ---------- HELPERS ---------- */
+    function activeEvents() {
+      const ids = new Set(state.selected);
+      if (state.soloPass) {
+        EVENTS.filter((e) => e.type === "solo").forEach((e) => ids.add(e.id));
+      }
+      return EVENTS.filter((e) => ids.has(e.id));
+    }
+
+    function computeTotals() {
+      let total = 0;
+      const breakdown = [];
+
+      for (const ev of EVENTS.filter((e) => e.type === "team" && state.selected.includes(e.id))) {
+        total += ev.fee;
+        breakdown.push({ name: ev.name, fee: ev.fee });
+      }
+
+      if (state.soloPass) {
+        total += SOLO_PASS_PRICE;
+        breakdown.push({ name: "Solo All-Access Pass (6 Games)", fee: SOLO_PASS_PRICE });
+      } else {
+        for (const ev of EVENTS.filter((e) => e.type === "solo" && state.selected.includes(e.id))) {
+          total += ev.fee;
+          breakdown.push({ name: ev.name, fee: ev.fee });
+        }
+      }
+
+      return { total, breakdown };
+    }
+
+    function readInputs() {
+      state.student.name = document.getElementById("in-name").value.trim();
+      state.student.roll = document.getElementById("in-roll").value.trim();
+      state.student.session = document.getElementById("in-session").value.trim();
+      state.student.section = document.getElementById("in-section").value.trim();
+      state.student.email = document.getElementById("in-email").value.trim();
+      state.student.phone = document.getElementById("in-phone").value.trim();
+      state.payment.method = document.getElementById("in-pay-method").value;
+      state.payment.trxId = document.getElementById("in-trx-id").value.trim();
+      renderCheckout();
+    }
+
+    /* ---------- RENDER GAMES ---------- */
+    function renderAllGameGrids() {
+      const ovTeam = document.getElementById("overview-team-grid");
+      const ovSolo = document.getElementById("overview-solo-grid");
+      const selTeam = document.getElementById("select-team-grid");
+      const selSolo = document.getElementById("select-solo-grid");
+
+      ovTeam.innerHTML = "";
+      ovSolo.innerHTML = "";
+      selTeam.innerHTML = "";
+      selSolo.innerHTML = "";
+
+      for (const ev of EVENTS) {
+        const isPicked = state.selected.includes(ev.id) || (state.soloPass && ev.type === "solo");
+
+        const ovCard = document.createElement("div");
+        ovCard.className = "sport-card" + (isPicked ? " selected" : "");
+        ovCard.innerHTML = `
+          <div class="sport-header">
+            <span class="sport-title">${esc(ev.name)}</span>
+            <span class="sport-price">${ev.fee.toLocaleString()} PKR</span>
+          </div>
+          <div class="sport-footer">
+            <span>${esc(ev.desc)}</span>
+            <span class="check-badge">${isPicked ? "Selected" : "View"}</span>
+          </div>
+        `;
+        ovCard.onclick = () => {
+          toggleEvent(ev.id);
+          goToStep(3);
+        };
+
+        const selCard = document.createElement("div");
+        selCard.className = "sport-card" + (isPicked ? " selected" : "");
+        selCard.innerHTML = `
+          <div class="sport-header">
+            <span class="sport-title">${esc(ev.name)}</span>
+            <span class="sport-price">${ev.fee.toLocaleString()} PKR</span>
+          </div>
+          <div class="sport-footer">
+            <span>${esc(ev.desc)}</span>
+            <span class="check-badge">${isPicked ? "✓ Added" : "+ Add"}</span>
+          </div>
+        `;
+        selCard.onclick = () => toggleEvent(ev.id);
+
+        if (ev.type === "team") {
+          ovTeam.appendChild(ovCard);
+          selTeam.appendChild(selCard);
+        } else {
+          ovSolo.appendChild(ovCard);
+          selSolo.appendChild(selCard);
+        }
+      }
+
+      document.getElementById("chk-solo-pass").checked = state.soloPass;
+    }
+
+    function toggleEvent(id) {
+      const ev = EVENTS.find((e) => e.id === id);
+      if (!ev) return;
+      if (state.soloPass && ev.type === "solo") return;
+
+      if (state.selected.includes(id)) {
+        state.selected = state.selected.filter((x) => x !== id);
+      } else {
+        state.selected.push(id);
+        initRoster(ev);
+      }
+      renderAllGameGrids();
+      renderCheckout();
+    }
+
+    function setSoloPass(enabled) {
+      state.soloPass = enabled;
+      if (enabled) {
+        state.selected = state.selected.filter((id) => EVENTS.find((e) => e.id === id)?.type !== "solo");
+        EVENTS.filter((e) => e.type === "solo").forEach((e) => initRoster(e));
+      }
+      renderAllGameGrids();
+      renderCheckout();
+    }
+
+    function activateSoloPassAndGo() {
+      setSoloPass(true);
+      goToStep(2);
+    }
+
+    /* ---------- ROSTERS ---------- */
+    function initRoster(ev) {
+      if (!state.rosters[ev.id]) {
+        const arr = [];
+        for (let i = 0; i < ev.min; i++) {
+          arr.push({
+            name: i === 0 ? state.student.name : "",
+            roll: i === 0 ? state.student.roll : "",
+            section: i === 0 ? state.student.section : ""
+          });
+        }
+        state.rosters[ev.id] = arr;
+      }
+    }
+
+    function renderRosters() {
+      const box = document.getElementById("roster-list");
+      const list = activeEvents();
+      if (!list.length) {
+        box.innerHTML = `<p style="color:var(--muted);">No competitions selected yet. Return to Step 3 to pick your games.</p>`;
+        return;
+      }
+
+      box.innerHTML = "";
+      for (const ev of list) {
+        initRoster(ev);
+        const players = state.rosters[ev.id];
+        const card = document.createElement("div");
+        card.className = "roster-card";
+
+        const rows = players
+          .map((p, i) => `
+            <div class="player-grid">
+              <input type="text" placeholder="Player ${i + 1} Full Name *" value="${esc(p.name)}" oninput="editPlayer('${ev.id}', ${i}, 'name', this.value)" />
+              <input type="text" placeholder="Roll No *" value="${esc(p.roll)}" oninput="editPlayer('${ev.id}', ${i}, 'roll', this.value)" />
+              <input type="text" placeholder="Section" value="${esc(p.section)}" oninput="editPlayer('${ev.id}', ${i}, 'section', this.value)" />
+              ${players.length > ev.min
+                ? `<button type="button" class="btn btn-danger btn-sm" onclick="removeSquadPlayer('${ev.id}', ${i})">Remove</button>`
+                : `<span style="font-size:0.76rem; color:var(--muted);">Required</span>`}
+            </div>
+          `)
+          .join("");
+
+        card.innerHTML = `
+          <div class="roster-header">
+            <div>
+              <strong>${esc(ev.name)}</strong>
+              <span style="font-size:0.82rem; color:var(--muted); margin-left:6px;">(${players.length} of ${ev.max} max · min ${ev.min})</span>
+            </div>
+            ${players.length < ev.max ? `<button type="button" class="btn btn-sm" onclick="addSquadPlayer('${ev.id}')">+ Add Player</button>` : ""}
+          </div>
+          ${rows}
+        `;
+        box.appendChild(card);
+      }
+    }
+
+    function addSquadPlayer(evId) {
+      const ev = EVENTS.find((e) => e.id === evId);
+      if (!ev) return;
+      initRoster(ev);
+      if (state.rosters[evId].length >= ev.max) return;
+      state.rosters[evId].push({ name: "", roll: "", section: state.student.section });
+      renderRosters();
+    }
+
+    function removeSquadPlayer(evId, idx) {
+      const ev = EVENTS.find((e) => e.id === evId);
+      if (!ev || state.rosters[evId].length <= ev.min) return;
+      state.rosters[evId].splice(idx, 1);
+      renderRosters();
+    }
+
+    function editPlayer(evId, idx, key, val) {
+      if (state.rosters[evId]?.[idx]) state.rosters[evId][idx][key] = val;
+    }
+
+    /* ---------- CHECKOUT SUMMARY ---------- */
+    function renderCheckout() {
+      const { total, breakdown } = computeTotals();
+      const linesBox = document.getElementById("checkout-lines");
+      document.getElementById("item-count-badge").textContent = `${breakdown.length} item${breakdown.length === 1 ? "" : "s"}`;
+
+      if (!breakdown.length) {
+        linesBox.innerHTML = `<p style="font-size:0.86rem; color:var(--muted); padding:8px 0;">Select games in Step 3 to calculate total fee.</p>`;
+      } else {
+        linesBox.innerHTML = breakdown
+          .map((item) => `<div class="fee-item"><span>${esc(item.name)}</span><strong>${item.fee.toLocaleString()} PKR</strong></div>`)
+          .join("");
+      }
+
+      document.getElementById("checkout-total").textContent = `${total.toLocaleString()} PKR`;
+      document.getElementById("pay-due-text").textContent = `${total.toLocaleString()} PKR`;
+
+      const soloSum = EVENTS
+        .filter((e) => e.type === "solo" && state.selected.includes(e.id))
+        .reduce((sum, e) => sum + e.fee, 0);
+
+      const promo = document.getElementById("solo-optimizer");
+      if (!state.soloPass && soloSum >= 1000) {
+        promo.style.display = "block";
+        promo.innerHTML = `
+          <div>Your solo games total <strong>${soloSum.toLocaleString()} PKR</strong>. Switch to the <strong>1,200 PKR Solo Pass</strong> to unlock all 6 individual sports.</div>
+          <button type="button" class="btn btn-amber btn-sm" style="margin-top:8px; width:100%;" onclick="setSoloPass(true)">Upgrade to Solo Pass</button>
+        `;
+      } else {
+        promo.style.display = "none";
+      }
+    }
+
+    /* ---------- PAYMENT PROOF UPLOAD ---------- */
+    function handleProofUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.payment.proofDataUrl = String(reader.result);
+        state.payment.proofName = file.name;
+        document.getElementById("proof-file-name").textContent = `Attached: ${file.name}`;
+        const img = document.getElementById("proof-preview-img");
+        img.src = state.payment.proofDataUrl;
+        img.style.display = "inline-block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ---------- STEP NAVIGATION & VALIDATION ---------- */
+    function setBannerError(msg) {
+      const b = document.getElementById("err-banner");
+      b.textContent = msg;
+      b.style.display = "block";
+    }
+
+    function clearBannerError() {
+      document.getElementById("err-banner").style.display = "none";
+    }
+
+    function canAdvanceTo(target) {
+      clearBannerError();
+      if (target <= step) return true;
+
+      if (step === 2 && target > 2) {
+        const s = state.student;
+        if (!s.name || !s.roll || !s.session || !s.section || !s.email) {
+          setBannerError("Please fill Full Name, Roll No, Session, Section, and Email to continue.");
+          return false;
+        }
+      }
+
+      if (step === 3 && target > 3) {
+        if (!activeEvents().length) {
+          setBannerError("Select at least one sport or enable the Solo All-Access Pass.");
+          return false;
+        }
+      }
+
+      if (step === 4 && target > 4) {
+        for (const ev of activeEvents()) {
+          const players = state.rosters[ev.id] || [];
+          if (players.length < ev.min || players.length > ev.max) {
+            setBannerError(`${ev.name} requires ${ev.min} to ${ev.max} players.`);
+            return false;
+          }
+          for (const p of players) {
+            if (!p.name.trim() || !p.roll.trim()) {
+              setBannerError(`Enter Name and Roll No for all players in ${ev.name}.`);
+              return false;
+            }
+          }
+        }
+      }
+
+      return true;
+    }
+
+    function goToStep(target) {
+      readInputs();
+      if (!canAdvanceTo(target)) return;
+
+      step = target;
+      document.querySelectorAll(".step-panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById(`step-${target}`).classList.add("active");
+
+      document.querySelectorAll(".step-tab").forEach((t) => {
+        const n = Number(t.dataset.step);
+        t.classList.toggle("active", n === target);
+        t.classList.toggle("completed", n < target);
+      });
+
+      const names = { 1: "Overview", 2: "Student", 3: "Sports", 4: "Rosters", 5: "Payment", 6: "Slip" };
+      const pct = Math.round((target / 6) * 100);
+      document.getElementById("step-label").textContent = `Step ${target} of 6: ${names[target]}`;
+      document.getElementById("step-percent").textContent = `${pct}%`;
+      document.getElementById("track-fill").style.width = `${pct}%`;
+
+      if (target === 4) renderRosters();
+      if (target === 6 && state.slip) renderSlip(state.slip);
+    }
+
+    function finalizeSlip() {
+      readInputs();
+      if (!state.payment.trxId) {
+        setBannerError("Please enter your UBL / transfer Transaction ID before generating your slip.");
+        return;
+      }
+
+      const { total, breakdown } = computeTotals();
+      const slip = {
+        id: `MSG26-${Math.floor(100000 + Math.random() * 900000)}`,
+        timestamp: new Date().toLocaleString(),
+        student: { ...state.student },
+        games: breakdown,
+        rosters: structuredClone(state.rosters),
+        payment: { ...state.payment, amount: total }
+      };
+
+      state.slip = slip;
+      const stored = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]");
+      stored.unshift(slip);
+      localStorage.setItem(RECORDS_KEY, JSON.stringify(stored));
+
+      goToStep(6);
+      renderSlip(slip);
+    }
+
+    function renderSlip(slip) {
+      const itemsHtml = slip.games
+        .map((g) => `<div class="fee-item"><span>${esc(g.name)}</span><strong>${g.fee.toLocaleString()} PKR</strong></div>`)
+        .join("");
+
+      document.getElementById("slip-render-area").innerHTML = `
+        <div class="pass-top">
+          <div>
+            <div style="font-size:0.78rem; text-transform:uppercase; color:var(--muted); font-weight:700;">Mechanical Sports Gala 2026</div>
+            <div style="font-size:1.25rem; font-weight:800; margin-top:2px;">Official Entry Pass</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="pass-id">${esc(slip.id)}</div>
+            <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">${esc(slip.timestamp)}</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:14px; font-size:0.9rem;">
+          <div><span style="color:var(--muted);">Captain / Student:</span><br/><strong>${esc(slip.student.name)}</strong></div>
+          <div><span style="color:var(--muted);">Roll No &amp; Class:</span><br/><strong>${esc(slip.student.roll)} (${esc(slip.student.session)} · Sec ${esc(slip.student.section)})</strong></div>
+          <div><span style="color:var(--muted);">Contact:</span><br/><strong>${esc(slip.student.email)}</strong></div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-size:0.8rem; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:6px;">Registered Events</div>
+          ${itemsHtml}
+        </div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-top:10px; border-top:1px dashed var(--border); font-size:0.92rem;">
+          <span>Method: <strong>${esc(slip.payment.method)}</strong> (Ref: <strong>${esc(slip.payment.trxId)}</strong>)</span>
+          <span style="color:var(--primary); font-weight:800; font-size:1.05rem;">Total: ${slip.payment.amount.toLocaleString()} PKR</span>
+        </div>
+      `;
+    }
+
+    function resetForNextStudent() {
+      state = {
+        student: { name: "", roll: "", session: "", section: "", email: "", phone: "" },
+        selected: [],
+        soloPass: false,
+        rosters: {},
+        payment: { method: "UBL Bank Transfer", trxId: "", proofDataUrl: "", proofName: "" },
+        slip: null
+      };
+      ["in-name", "in-roll", "in-session", "in-section", "in-email", "in-phone", "in-trx-id"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("proof-file-name").textContent = "No file attached yet";
+      document.getElementById("proof-preview-img").style.display = "none";
+      renderAllGameGrids();
+      renderCheckout();
+      goToStep(1);
+    }
+
+    /* ---------- ORGANIZER / STAFF PORTAL ---------- */
+    function openStaffPortal() {
+      const pin = prompt("Enter Organizer Staff PIN (default: 2026):");
+      if (pin !== STAFF_PIN) {
+        if (pin !== null) alert("Incorrect Staff PIN.");
+        return;
+      }
+      const drawer = document.getElementById("staff-portal");
+      drawer.classList.add("open");
+      const entries = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]");
+      const listBox = document.getElementById("staff-list-box");
+
+      if (!entries.length) {
+        listBox.innerHTML = `<p style="color:var(--muted);">No registrations recorded on this browser yet.</p>`;
+        return;
+      }
+
+      listBox.innerHTML = entries
+        .map((e) => `
+          <div class="staff-entry">
+            <div>
+              <strong>${esc(e.id)}</strong> · ${esc(e.student.name)} (${esc(e.student.roll)}) — Sec ${esc(e.student.section)}<br/>
+              <span style="font-size:0.82rem; color:var(--muted);">${e.games.map((g) => esc(g.name)).join(", ")}</span>
+            </div>
+            <div style="text-align:right;">
+              <strong style="color:var(--primary);">${e.payment.amount.toLocaleString()} PKR</strong><br/>
+              <span style="font-size:0.8rem; color:var(--muted);">Ref: ${esc(e.payment.trxId)} ${e.payment.proofName ? `· Receipt: ${esc(e.payment.proofName)}` : ""}</span>
+            </div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function closeStaffPortal() {
+      document.getElementById("staff-portal").classList.remove("open");
+    }
+
+    function exportAllCsv() {
+      const entries = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]");
+      const rows = [["Slip ID", "Timestamp", "Name", "Roll No", "Session", "Section", "Email", "Phone", "Events", "Total PKR", "Method", "Transaction ID"]];
+      for (const e of entries) {
+        rows.push([
+          e.id, e.timestamp, e.student.name, e.student.roll, e.student.session,
+          e.student.section, e.student.email, e.student.phone,
+          e.games.map((g) => g.name).join(" | "), e.payment.amount, e.payment.method, e.payment.trxId
+        ]);
+      }
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Mechanical_Sports_Gala_2026_Entries.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function esc(str) {
+      return String(str).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    }
+
+    renderAllGameGrids();
+    renderCheckout();
+  </script>
+</body>
+</html>
